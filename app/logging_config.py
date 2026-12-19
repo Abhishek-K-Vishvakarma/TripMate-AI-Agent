@@ -39,7 +39,7 @@ def setup_logging() -> None:
     root.addHandler(file_handler)
 
     console = logging.StreamHandler()
-    console.setLevel(logging.WARNING)  # keep terminal clean; traces are printed by the app itself
+    console.setLevel(logging.ERROR)  # keep terminal clean; traces are printed by the app itself
     console.setFormatter(logging.Formatter("%(levelname)s | %(name)s | %(message)s"))
     root.addHandler(console)
 
