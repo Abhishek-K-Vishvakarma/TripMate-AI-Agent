@@ -10,8 +10,8 @@ from app.rag.ingestion import load_chunks
 
 logger = get_logger(__name__)
 
-# Cosine distance: 0 = identical, higher = less similar. Calibrated in tests (see scripts/calibrate).
-MAX_DISTANCE = 0.75
+# Cosine distance: 0 = identical, higher = less similar. Calibrated in tests measured: off-topic ~0.89+, short travel queries 0.60-0.76.
+MAX_DISTANCE = 0.80
 DEFAULT_TOP_K = 3
 
 
