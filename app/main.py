@@ -20,7 +20,7 @@ def run_query(graph, query: str) -> dict:
     return {
         "query": query,
         "status": state.get("status", "error"),
-        "response": state.get("final_response", ""),
+        "response": state.get("final_response") or "I could not complete that request. Please try rephrasing it or asking something simpler.",
         "duration_ms": duration_ms,
         "trace": state.get("trace", []),
     }
