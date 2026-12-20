@@ -25,7 +25,7 @@ class Settings:
 def get_settings() -> Settings:
     return Settings(
         google_api_key=os.getenv("GOOGLE_API_KEY", "").strip(),
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
         embedding_model=os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2"),
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         weather_timeout=float(os.getenv("WEATHER_TIMEOUT_SECONDS", "8")),
