@@ -1,94 +1,33 @@
-## Latest development progress
-
-# PROJECT PROGRESS — BITCOT AI ASSIGNMENT
+# PROJECT PROGRESS - BITCOT AI ASSIGNMENT
 
 **Project:** TripMate AI Travel Assistant
-**Last Updated:** 19 December 2026
-**Overall Status:** Environment Setup Ready
-**Current Phase:** Initial Project Verification
+**Last Updated:** 20 December 2026
+**Overall Status:** Code, tests, README and diagram complete. Loom video pending.
 
----
+## Status
 
-## 1. ENVIRONMENT STATUS
+| Item | Status |
+|---|---|
+| Environment, config, logging, Git/GitHub | Done |
+| RAG (ingestion, embeddings, ChromaDB, retriever) | Done, tested |
+| Weather tool (Open-Meteo) | Done, tested |
+| Destination tool | Done, tested |
+| LangGraph agent and CLI | Done, live-tested |
+| Pytest suite | 34 passed |
+| Example runs and traces (docs/) | Done |
+| Architecture diagram (docs/architecture.md, README) | Done |
+| README | Done |
+| Loom video (5-8 min) | PENDING |
 
-| Task                | Status  | Notes                   |
-| ------------------- | ------- | ----------------------- |
-| Python Installation | Done    | Installed               |
-| Git Installation    | Done    | Available               |
-| Virtual Environment | Done    | Created                 |
-| Dependencies        | Pending | Not installed/verified  |
-| Gemini API          | Pending | Not configured/verified |
+## Decisions and fixes
 
-## 2. DEVELOPMENT PROGRESS
+- Default model is gemini-2.5-flash: gemini-2.0-flash was retired (404) and gemini-3.8-flash was very slow (20-190 s for trivial calls). Model is configurable via GEMINI_MODEL in .env.
+- Retrieval threshold MAX_DISTANCE = 0.80, measured from real distances.
+- City is validated against known cities before retrieval (a Paris visa query matched Barcelona).
+- Logging bug fixed: extra={"args"} clashed with LogRecord; renamed to tool_args.
+- Prompt rules added: packing answers split guide items from weather extras; named-destination questions always go through the guide tool.
+- LLM client: timeout=60, max_retries=2. Empty final response gets a fallback message.
 
-| No. | Feature                            | Status  |
-| --- | ---------------------------------- | ------- |
-| 1   | Requirements Analysis              | Done    |
-| 2   | Technology Selection               | Done    |
-| 3   | Project Directory Verification     | Pending |
-| 4   | Destination Documents Verification | Pending |
-| 5   | Python Project Structure           | Pending |
-| 6   | Dependencies Installation          | Pending |
-| 7   | Gemini Configuration               | Pending |
-| 8   | Document Loading                   | Pending |
-| 9   | Text Chunking                      | Pending |
-| 10  | Embedding Generation               | Pending |
-| 11  | ChromaDB Integration               | Pending |
-| 12  | RAG Retrieval                      | Pending |
-| 13  | LangGraph Agent                    | Pending |
-| 14  | Weather API Tool                   | Pending |
-| 15  | Multi-Tool Workflow                | Pending |
-| 16  | Error Handling                     | Pending |
-| 17  | Execution Tracing                  | Pending |
-| 18  | Pytest Tests                       | Pending |
-| 19  | README Documentation               | Pending |
-| 20  | Architecture Diagram               | Pending |
-| 21  | GitHub Repository                  | Pending |
-| 22  | Loom Demo (5–8 minutes)            | Pending |
+## Next action
 
-## 3. CURRENT WORKING STATE
-
-**Last Completed Task:**
-Created docs/handoff/PROJECT_CONTEXT.md.
-
-**Current Task:**
-Creating the project handoff documentation.
-
-**Next Immediate Task:**
-Create docs/handoff/HANDOFF_PROMPT.md.
-
-## 4. ISSUES AND BLOCKERS
-
-No implementation errors recorded yet.
-
-No verified blockers recorded yet.
-
-## 5. IMPORTANT NOTES
-
-- Do not assume dependencies are installed.
-- Do not assume Gemini API is configured.
-- Verify existing destination files before processing them.
-- Preserve the original assignment documents.
-- Test every major implementation.
-- Do not mark pending tasks as complete without evidence.
-
-## 6. DEVELOPMENT LOG
-
-### 19 December 2026
-
-- Assignment requirements discussed.
-- Technology stack finalized.
-- Python, Git and virtual environment confirmed by developer.
-- Created docs/handoff folder.
-- Created PROJECT_CONTEXT.md.
-- Started project handoff documentation.
-
-## 7. NEXT ACTION
-
-Create HANDOFF_PROMPT.md.
-
-After that, verify the actual project directory and begin implementation.
-
----
-
-**RULE:** Update this file after every major completed development step. Always maintain accurate statuses and the exact next actionable task.
+Record the Loom video (5-8 min): overview, architecture, live demo (single, multi-tool, out-of-scope), code walkthrough, decisions, limitations.
