@@ -1,5 +1,7 @@
 # TripMate - AI Travel Assistant (Agentic AI + RAG)
 
+**Demo video (Loom):** https://www.loom.com/share/628c0a5803494208a90372731824e179
+
 TripMate answers natural-language travel questions (visa/entry notes, best time to visit, weather, packing, safety, local customs). An LLM agent built with **LangGraph** decides, per query, which tool(s) to call (if any), calls them in a sensible order, and writes one grounded answer. Every run produces a structured execution trace.
 
 **Stack:** Python 3.10+ (developed on 3.12), LangGraph, Google Gemini (`gemini-2.5-flash` by default), ChromaDB, Sentence Transformers (`all-MiniLM-L6-v2`), Open-Meteo, pytest.
