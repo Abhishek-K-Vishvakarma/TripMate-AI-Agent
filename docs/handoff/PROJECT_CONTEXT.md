@@ -4,7 +4,7 @@
 
 **Project Name:** TripMate AI Travel Assistant  
 **Purpose:** Bitcot Technical Assessment  
-**Status:** Setup Ready — Development Not Started  
+**Status:** Implementation complete; Loom video pending  
 **Last Updated:** 19 December 2026
 
 ---
@@ -93,7 +93,7 @@ Do not invent destination information that is not supported by the provided docu
 |---|---|
 | Language | Python 3.10+ |
 | Agent Framework | LangGraph |
-| LLM | Google Gemini API |
+| LLM | Google Gemini API (default gemini-2.5-flash, set via GEMINI_MODEL) |
 | Vector Database | ChromaDB |
 | Embeddings | Sentence Transformers |
 | Weather API | Open-Meteo |
